@@ -1,0 +1,1895 @@
+@font-face {
+  font-family: "KHTeka";
+  src: url("/app/fonts/KHTeka-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KHTeka";
+  src: url("/app/fonts/KHTeka-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KHTeka Mono";
+  src: url("/app/fonts/KHTekaMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 190px, rgb(22 30 47 / 42%), transparent 315px),
+    #08090f;
+  color: #f7f8ff;
+  font-family: "KHTeka", "Oracle Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  height: 88px;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.navShell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 198px 1fr auto;
+  align-items: center;
+  width: min(1104px, 100%);
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #a985ff 0, #214d9c 9%, #171821 25%, #171821 100%);
+  box-shadow: 0 9px 26px rgb(10 10 16 / 28%);
+}
+
+.logo {
+  display: inline-flex;
+  height: 56px;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  color: #fff;
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logoMark {
+  display: inline-block;
+  color: #f7f8ff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 38px;
+  transform: translateY(-1px);
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.nav a,
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav a {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: rgb(255 255 255 / 72%);
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.nav a:hover {
+  background: rgb(255 255 255 / 9%);
+  color: #fff;
+}
+
+.nav a:first-child {
+  position: relative;
+  color: #fff;
+}
+
+.nav a:first-child::before {
+  margin-right: 7px;
+  content: "•";
+}
+
+.signIn {
+  display: inline-flex;
+  height: 34px;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  background: #252636;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.walletMenu {
+  position: relative;
+  justify-self: end;
+}
+
+.walletDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 8px;
+  z-index: 40;
+  display: grid;
+  width: 236px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  background: #11131a;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 34%);
+}
+
+.walletStatus {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.walletStatus span,
+.walletStatus small,
+.walletDropdown button {
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.walletConnected {
+  color: #00d86d;
+}
+
+.walletDisconnected {
+  color: #ffd400;
+}
+
+.walletStatus strong {
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.walletStatus small {
+  color: #777d90;
+  text-transform: none;
+}
+
+.walletDropdown button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  background: transparent;
+  color: #d9deef;
+  text-align: left;
+  cursor: pointer;
+}
+
+.walletDropdown button:last-child {
+  border-bottom: 0;
+}
+
+.walletDropdown button:hover {
+  background: rgb(255 255 255 / 7%);
+  color: #fff;
+}
+
+.signIn span {
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.menuButton {
+  display: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-right: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 50px 16px 70px;
+  text-align: center;
+}
+
+.hero::before {
+  position: absolute;
+  inset: -88px 0 auto;
+  z-index: -1;
+  height: 560px;
+  content: "";
+  background: url("/app/backgrounds/main.svg") top center / min(1200px, 100vw) auto no-repeat;
+  opacity: 0.1;
+}
+
+.tvs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.tvs strong {
+  font-weight: 400;
+}
+
+.hero h1 {
+  width: min(1180px, 100%);
+  max-width: min(1180px, 100%);
+  margin: 0 auto;
+  color: transparent;
+  background: linear-gradient(90deg, #dce9ff 12%, #b793ff 45%, #2d65c4 86%);
+  background-clip: text;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(50px, 4.1vw, 76px);
+  font-weight: 600;
+  /* line-height: 2.1; */
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: none;
+}
+
+.hero p {
+  margin: 34px 0 0;
+  color: #f7f8ff;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.hero p em {
+  color: #8c90a6;
+  font-style: normal;
+}
+
+.howButton,
+.modeButton,
+.selectButton,
+.quickButton,
+.viewAll,
+.mobileMarket,
+.tutorialAction,
+.modalBackdrop {
+  font: inherit;
+}
+
+.howButton {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 24px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px dotted #6c7287;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.controls,
+.marketStack,
+.footer {
+  width: min(1640px, calc(100% - 240px));
+  margin-inline: auto;
+}
+
+.controls {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 14px;
+  margin-top: 0;
+}
+
+.v1Notice {
+  display: flex;
+  width: min(1640px, calc(100% - 240px));
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  color: #c9ccdb;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.v1Notice strong {
+  color: #f7f8ff;
+  white-space: nowrap;
+}
+
+.v1Notice span {
+  text-align: right;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  min-height: 52px;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid #292b39;
+  border-radius: 0;
+  background: transparent;
+}
+
+.modeButton {
+  border: 0;
+  background: transparent;
+  color: #9c8cff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.modeButtonActive {
+  position: relative;
+  color: #f7f8ff;
+  background: transparent;
+}
+
+.modeButtonActive::before {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  content: "•";
+  transform: translateX(-50%);
+}
+
+.modeButtonActive::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: #f7f8ff;
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+}
+
+.filterLabel,
+.selectButton,
+.quickButton {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.filterLabel {
+  padding: 0 15px;
+  background: #181922;
+  color: #f7f8ff;
+  text-transform: none;
+}
+
+.selectButton {
+  gap: 5px;
+  padding: 0 13px;
+  border: 0;
+  background: #181922;
+  color: #f7f8ff;
+  cursor: pointer;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 184px;
+  overflow: hidden;
+  border: 1px solid #2b2d3b;
+  border-radius: 10px;
+  background: #101119;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 38%);
+}
+
+.selectMenu button {
+  height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-bottom: 1px solid #242633;
+  background: transparent;
+  color: #888da0;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selectMenu button:last-child {
+  border-bottom: 0;
+}
+
+.selectMenu button:hover,
+.selectOptionActive {
+  background: #1a1c28 !important;
+  color: #f7f8ff !important;
+}
+
+.quickRow {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.quickButton {
+  min-width: 68px;
+  border: 0;
+  background: #151720;
+  color: #74788a;
+  cursor: pointer;
+}
+
+.quickButtonActive {
+  background: #f7f8ff;
+  color: #08090f;
+}
+
+.searchTools {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.searchTools label {
+  display: inline-flex;
+  width: 270px;
+  height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #282b38;
+  border-radius: 7px;
+  background: #151720;
+  color: #74788a;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+}
+
+.searchTools input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f7f8ff;
+  font: inherit;
+}
+
+.searchTools button {
+  height: 38px;
+  min-width: 184px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  background:
+    linear-gradient(120deg, rgb(168 136 255 / 95%), rgb(47 87 176 / 75%)),
+    url("/app/backgrounds/emode.svg") center / cover;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.marketStack {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 64px;
+  margin-top: 22px;
+}
+
+.marketCard {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #191b24;
+  padding: 8px;
+}
+
+.groupHeader {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 9px;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #0b0c12;
+}
+
+.groupHeader h2 {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 20px;
+  color: #f7f8ff;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: none;
+}
+
+.groupHeader > span {
+  color: #83889a;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.iconCluster {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.iconCluster > * {
+  margin-left: -5px;
+}
+
+.iconCluster b {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 6px;
+  background: #f7f8ff;
+  color: #08090f;
+  color: #fff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.marketTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.marketTable th {
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid #2a2c37;
+  color: #777d90;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.marketTable td {
+  height: 64px;
+  padding: 0 16px;
+  border-bottom: 1px solid #2a2c37;
+  vertical-align: middle;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.marketTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.expandedAssetRow {
+  background: linear-gradient(90deg, rgb(69 37 131 / 72%) 0%, rgb(42 27 86 / 68%) 42%, rgb(25 23 43 / 70%) 100%);
+}
+
+.venueRow {
+  background: linear-gradient(90deg, rgb(53 34 104 / 70%) 0%, rgb(39 28 78 / 62%) 42%, rgb(24 23 39 / 66%) 100%);
+}
+
+.expandedAssetRow td,
+.venueRow td {
+  border-bottom-color: rgb(255 255 255 / 7%);
+  background: transparent;
+}
+
+.expandedAssetRow td:first-child {
+  border-top-left-radius: 7px;
+}
+
+.expandedAssetRow td:last-child {
+  border-top-right-radius: 7px;
+}
+
+.venueRow td {
+  height: 56px;
+}
+
+.venueRowLast td:first-child {
+  border-bottom-left-radius: 7px;
+}
+
+.venueRowLast td:last-child {
+  border-bottom-right-radius: 7px;
+}
+
+.marketTable th:first-child,
+.marketTable td:first-child {
+  width: 34%;
+}
+
+.marketTable th:nth-child(2),
+.marketTable td:nth-child(2),
+.marketTable th:nth-child(3),
+.marketTable td:nth-child(3) {
+  width: 16%;
+}
+
+.marketTable th:nth-child(4),
+.marketTable td:nth-child(4) {
+  width: 18%;
+}
+
+.marketTable th:nth-child(5),
+.marketTable td:nth-child(5) {
+  width: 16%;
+  text-align: right;
+}
+
+.assetCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assetCell a {
+  color: #f7f8ff;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.assetCell small {
+  display: block;
+  margin-top: 3px;
+  color: #777d90;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.positionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.positionTags b {
+  display: inline-flex;
+  height: 18px;
+  align-items: center;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 4%);
+  color: #aeb4c6;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.marketTable td > small {
+  display: block;
+  color: #777d90;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.marketTable td strong {
+  color: #00d86d;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.marketTable td:nth-child(3) strong {
+  color: #f7f8ff;
+}
+
+.marketTable td:nth-child(3) strong.emode {
+  color: #996dff;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.deposit {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deposit i {
+  position: relative;
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: conic-gradient(#e4e6f0 var(--deposit-fill, 0%), #05060c 0);
+}
+
+.deposit i::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: #191b24;
+  content: "";
+}
+
+.expandedAssetRow .deposit i::after,
+.venueRow .deposit i::after {
+  background: rgb(30 25 50);
+}
+
+.deposit strong {
+  display: block;
+  color: #f7f8ff !important;
+  font-size: 15px !important;
+}
+
+.deposit small {
+  display: block;
+  color: #777d90;
+  font-size: 12px;
+}
+
+.deposit small.healthLine {
+  margin-top: 2px;
+  color: #00d86d;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.tokenIcon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 7px;
+  color: #fff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.tokenIconSmall {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.tokenImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.navy {
+  background: linear-gradient(135deg, #071b24, #0a3240);
+}
+
+.orange {
+  background: linear-gradient(135deg, #ffb33e, #ffde8a);
+  color: #201105;
+}
+
+.blue {
+  background: #166fe9;
+}
+
+.gold {
+  background: #eee8da;
+  color: #111;
+}
+
+.black {
+  background: #05060c;
+}
+
+.teal {
+  background: #08343c;
+}
+
+.green {
+  background: #349e3f;
+}
+
+.lime {
+  background: #99bd3a;
+  color: #111;
+}
+
+.purple {
+  background: #7649eb;
+}
+
+.viewAll {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mobileRows {
+  display: none;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding: 44px 0 36px;
+  overflow: hidden;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  color: #aeb4c6;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.footer::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 280px;
+  content: "";
+  background: url("/app/backgrounds/footer.svg") bottom center / cover no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.borrowApy {
+  color: #ffd400 !important;
+}
+
+.borrowButton {
+  min-width: 92px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: #f7f8ff;
+  color: #11131a;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.secondaryActionButton {
+  min-width: 92px;
+  height: 36px;
+  border: 1px solid #363948;
+  border-radius: 10px;
+  background: transparent;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.secondaryActionButton:hover {
+  border-color: #6c7287;
+}
+
+.rowToggle {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #f7f8ff;
+  cursor: pointer;
+}
+
+.rowToggleOpen svg {
+  transform: rotate(180deg);
+}
+
+.rowAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.borrowAtButton {
+  border: 0;
+  border-bottom: 1px dotted #f7f8ff;
+  background: transparent;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.borrowAtButton span {
+  color: #ffd400;
+}
+
+.venueIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #12141c;
+  color: #d5c7ff;
+  font-size: 12px;
+}
+
+.supplyButton {
+  min-width: 96px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: #f7f8ff;
+  color: #11131a;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.modalLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(0 0 0 / 12%);
+  backdrop-filter: blur(10px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.supplyModalLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+}
+
+.supplyModalBackdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(8 9 15 / 32%);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.supplyModalGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 576px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  width: min(1240px, calc(100% - 48px));
+  min-height: calc(100vh - 48px);
+  margin: 24px auto;
+  pointer-events: none;
+}
+
+.supplyModalSpacer {
+  min-width: 0;
+}
+
+.supplyDialog,
+.transactionDetails {
+  pointer-events: auto;
+  border-radius: 16px;
+  background: #05060c;
+  color: #f7f8ff;
+  font-family: "KHTeka", ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 38%);
+}
+
+.supplyDialog {
+  display: grid;
+  gap: 10px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 20px;
+  scrollbar-gutter: stable;
+}
+
+.supplyInputCard,
+.borrowingCard,
+.metricCard {
+  border-radius: 12px;
+  background: #181922;
+}
+
+.supplyInputCard {
+  position: relative;
+  padding: 14px 14px 16px;
+}
+
+.supplyTopbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.supplyVenueButton,
+.amountPreset,
+.loopButton,
+.borrowingRow button,
+.detailsToggle,
+.detailsHeader button {
+  border: 0;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.supplyVenueButton {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 9px;
+  min-width: 252px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #20212c;
+  color: #f7f8ff;
+  font-size: 14px;
+}
+
+.supplyVenueButton strong {
+  font-weight: 400;
+}
+
+.supplyVenueButton span:last-of-type {
+  margin-left: auto;
+  color: #00d86d;
+  font-size: 12px;
+}
+
+.walletBalance {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.amountPreset {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #1b1c25;
+  color: #777d90;
+  font-size: 12px;
+}
+
+.supplyAssetRow {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding-top: 28px;
+}
+
+.supplyAsset {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f7f8ff;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.supplyAsset strong {
+  font-weight: 500;
+}
+
+.supplyAmount {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.supplyAmount input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #777d90;
+  font-family: "KHTeka", ui-sans-serif, system-ui, sans-serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+}
+
+.supplyAmount small {
+  color: #777d90;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.loopButton {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #08090f;
+  color: #f7f8ff;
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.loopButton svg:last-child {
+  transition: transform 160ms ease;
+}
+
+.loopButtonOpen svg:last-child {
+  transform: rotate(180deg);
+}
+
+.borrowingCard {
+  display: grid;
+  gap: 18px;
+  padding: 18px 14px 16px;
+}
+
+.borrowingCard h3,
+.metricCard span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #777d90;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.borrowingCard h3 i,
+.metricCard span i {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #777d90;
+}
+
+.borrowingRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.loopSelectWrap {
+  position: relative;
+  justify-self: start;
+}
+
+.borrowingRow button {
+  justify-self: start;
+  display: inline-flex;
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #08090f;
+  color: #f7f8ff;
+  font-size: 13px;
+}
+
+.borrowingRow button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.loopSelectMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 3;
+  display: grid;
+  min-width: 150px;
+  overflow: hidden;
+  border: 1px solid #292b37;
+  border-radius: 8px;
+  background: #08090f;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 30%);
+}
+
+.loopSelectMenu button,
+.loopSelectMenu span {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 0;
+  background: transparent;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.loopSelectMenu button:hover {
+  background: #20212c;
+}
+
+.loopSelectMenu span {
+  color: #777d90;
+  white-space: nowrap;
+}
+
+.borrowingRow span {
+  display: grid;
+  justify-items: end;
+  color: #777d90;
+}
+
+.borrowingRow strong {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.borrowingRow small {
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.metricCard {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(0, 220px);
+  gap: 10px;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 14px;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+}
+
+.metricCard strong {
+  color: #00d86d;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.metricCard strong.metricYellow {
+  color: #ffd400;
+}
+
+.metricCard b {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.metricCard b i {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #00d86d;
+}
+
+.modalSupplyButton {
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #94959a;
+  color: #11131a;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.modalSupplyButton:hover {
+  background: #f7f8ff;
+}
+
+.modalSupplyButton:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.modalSupplyButton:disabled:hover {
+  background: #94959a;
+}
+
+.faucetButton {
+  height: 42px;
+  border: 1px solid rgb(164 147 255 / 52%);
+  border-radius: 9px;
+  background: rgb(164 147 255 / 12%);
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.faucetButton:hover {
+  border-color: rgb(247 248 255 / 70%);
+  background: rgb(164 147 255 / 20%);
+}
+
+.faucetButton:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.transactionStatus,
+.transactionError {
+  margin: 0;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.transactionStatus {
+  color: #ffd400;
+}
+
+.transactionError {
+  color: #ff7c7c;
+}
+
+.supplySummary {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.supplySummary div,
+.detailsGroup dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.supplySummary dt,
+.detailsGroup dt,
+.detailsGroup p {
+  color: #777d90;
+}
+
+.supplySummary dd,
+.detailsGroup dd {
+  margin: 0;
+  color: #f7f8ff;
+  text-align: right;
+}
+
+.detailsToggle {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  background: transparent;
+  color: #777d90;
+  font-size: 12px;
+}
+
+.detailsToggle:hover {
+  color: #f7f8ff;
+}
+
+.transactionDetails {
+  width: 400px;
+  max-height: calc(100vh - 48px);
+  padding: 26px 28px 24px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.detailsHeader h3 {
+  margin: 0;
+  color: #f7f8ff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.detailsHeader button {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  background: transparent;
+  color: #777d90;
+}
+
+.detailsHeader button:hover {
+  color: #f7f8ff;
+}
+
+.detailsGroup {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.detailsGroup p {
+  margin: 0;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.detailsGroup dl {
+  display: grid;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #101119;
+}
+
+.detailsGroup dl div {
+  min-height: 39px;
+  padding: 0 14px;
+  border-bottom: 1px solid #20222d;
+}
+
+.detailsGroup dl div:last-child {
+  border-bottom: 0;
+}
+
+.detailGreen {
+  color: #00d86d !important;
+}
+
+.detailYellow {
+  color: #ffd400 !important;
+}
+
+.tutorialDialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(720px, calc(100% - 32px));
+  min-height: 480px;
+  transform: translate(-50%, -50%);
+  align-content: center;
+  justify-items: center;
+  padding: 44px 64px 40px;
+  border: 1px solid #e2e2e9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  text-align: center;
+}
+
+.tutorialCount {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: #7f8089;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.tutorialLogo {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  margin-bottom: 22px;
+  border: 1px solid rgb(18 22 41 / 14%);
+  border-radius: 16px;
+  background: #071018;
+  box-shadow: 0 14px 34px rgb(33 77 156 / 22%);
+  overflow: hidden;
+}
+
+.tutorialLogo img {
+  display: block;
+  width: 52px;
+  height: 52px;
+}
+
+.tutorialDialog h2 {
+  margin: 0;
+  color: #121629;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tutorialDialog h2::first-letter {
+  color: #121629;
+}
+
+.tutorialDialog p {
+  max-width: 480px;
+  margin: 26px 0 0;
+  color: #05060c;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tutorialAction {
+  height: 40px;
+  margin-top: 44px;
+  padding: 0 17px;
+  border: 3px solid #d9d9df;
+  border-radius: 10px;
+  background: #05060c;
+  color: #fff;
+  font-family: "KHTeka Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: 88px;
+  }
+
+  .navShell {
+    grid-template-columns: 1fr auto;
+    width: 100%;
+  }
+
+  .nav,
+  .signIn,
+  .walletMenu {
+    display: none;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .hero::before {
+    height: 470px;
+    background-size: 760px auto;
+  }
+
+  .tvs {
+    margin-top: -8px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 14vw, 60px);
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .controls,
+  .v1Notice,
+  .marketStack,
+  .footer {
+    width: calc(100% - 24px);
+  }
+
+  .v1Notice {
+    min-height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: 12px;
+  }
+
+  .v1Notice span {
+    text-align: left;
+  }
+
+  .modeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modeButton {
+    height: 48px;
+  }
+
+  .filterRow {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .selectButton,
+  .quickRow {
+    display: none;
+  }
+
+  .quickRow {
+    justify-content: flex-start;
+  }
+
+  .marketStack {
+    gap: 26px;
+  }
+
+  .marketCard {
+    padding: 0;
+    border-radius: 14px;
+    background: #191b24;
+    border: 1px solid #2a2c37;
+  }
+
+  .groupHeader {
+    height: 42px;
+    padding: 0 22px;
+    border-bottom: 1px solid #2a2c37;
+  }
+
+  .groupHeader h2 {
+    font-size: 16px;
+  }
+
+  .iconCluster,
+  .marketTable {
+    display: none;
+  }
+
+  .mobileRows {
+    display: grid;
+  }
+
+  .mobileMarket {
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    min-height: 64px;
+    padding: 0 22px;
+    border: 0;
+    border-bottom: 1px solid #e2e2e9;
+    background: transparent;
+    color: #f7f8ff;
+    text-align: left;
+  }
+
+  .mobileMarket strong {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .mobileMarket span:last-child {
+    color: #00d86d;
+    font-family: "KHTeka Mono", ui-monospace, monospace;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .footer {
+    flex-direction: column-reverse;
+    padding-top: 34px;
+  }
+
+  .supplyModalGrid {
+    grid-template-columns: 1fr;
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 28px);
+    margin-top: 14px;
+    overflow-y: auto;
+  }
+
+  .supplyModalSpacer {
+    display: none;
+  }
+
+  .supplyDialog,
+  .transactionDetails {
+    width: 100%;
+  }
+
+  .supplyDialog {
+    padding: 14px;
+  }
+
+  .supplyTopbar,
+  .supplyAssetRow,
+  .borrowingRow {
+    grid-template-columns: 1fr;
+  }
+
+  .supplyTopbar {
+    display: grid;
+  }
+
+  .walletBalance {
+    margin-left: 0;
+  }
+
+  .supplyVenueButton {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .amountPreset {
+    display: none;
+  }
+
+  .supplyAsset {
+    font-size: 28px;
+  }
+
+  .supplyAmount input {
+    font-size: 36px;
+  }
+
+  .metricCard {
+    grid-template-columns: 1fr auto;
+  }
+
+  .metricCard b {
+    display: none;
+  }
+
+  .transactionDetails {
+    max-height: none;
+    padding: 22px 18px;
+  }
+
+  .tutorialDialog {
+    min-height: 520px;
+    padding: 46px 24px 32px;
+  }
+
+  .tutorialDialog h2 {
+    font-size: 32px;
+  }
+}

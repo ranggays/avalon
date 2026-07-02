@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-06-02T18:05:56.118Z",
+  "cluster": "localnet",
+  "rpcUrl": "http://127.0.0.1:8899",
+  "programId": "EUNbgkQb9Vq39qfKv5hLqFWD3kCXHQ2HM2p6wVsudi6n",
+  "admin": "EQi4fYGLJhaAH7rictCKm5pCGEqtHAjA2qMFRt8pmJtA",
+  "testTokenOwner": "EQi4fYGLJhaAH7rictCKm5pCGEqtHAjA2qMFRt8pmJtA",
+  "protocol": "G312F6vbfNDJ1KeEwTCTtkaZYFczu67DASGttnbPGGJL",
+  "defaultObligation": "2D53TrZaC5w1t31HktcUJuQW6ndjBFd2Pmcb35dmiiLd",
+  "reserves": {
+    "SOL": {
+      "symbol": "SOL",
+      "assetId": 0,
+      "decimals": 9,
+      "mint": "DjQDwzh3VCNeNJGYWXuENdxEgLi81DwrVM9JsYycjtjY",
+      "reserve": "DMck9MHvcZtkxrdPgYSxYu8xVDDC78cxybsxwWYMyV49",
+      "vault": "68eFPZA9LJyEWh7kQSqYEpZQ2WwjPh7ATz4xBfhbWqqd",
+      "vaultAuthority": "J9UemdP2S31Dx516bKRfuxuQYRhjbKGvcjUVD492T8QQ",
+      "userTokenAccount": "F3puGEvJ1LQL1oZvxav7MxGtStu5CdCLpirJrG3kwHWM",
+      "ltvBps": 7500,
+      "liquidationThresholdBps": 8500,
+      "depositCap": "1000000000000",
+      "borrowCap": "500000000000",
+      "priceUsd": "100"
+    },
+    "USDC": {
+      "symbol": "USDC",
+      "assetId": 1,
+      "decimals": 6,
+      "mint": "3h5oHpBVWw9R5hGeu3Xi52HnT7czoHhP7Yx1P7BRm593",
+      "reserve": "EgSnR1gMRid28DfBpYnuZvxYKweZcGF1sL1msHo4EbUB",
+      "vault": "2Dw1SSrSfCTbjKikLYsXYyeM9uWxdB63eDBGQMLf6r3W",
+      "vaultAuthority": "HneXF6Z6K13v246zymiZTdiiJSEVWkwJ13yKZBwsc4NU",
+      "userTokenAccount": "5UZdgXDyaLNGAp4kkvL4MnPoYfMnfvUCCKF6BmjZYUVa",
+      "ltvBps": 8000,
+      "liquidationThresholdBps": 9000,
+      "depositCap": "1000000000000",
+      "borrowCap": "800000000000",
+      "priceUsd": "1"
+    }
+  }
+}
